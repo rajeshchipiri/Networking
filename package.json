@@ -1,0 +1,11 @@
+{
+  "name": "networking-simulator",
+  "version": "1.0.0",
+  "description": "Basic Network Design Simulator",
+  "scripts": {
+    "dev": "npx serve web"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

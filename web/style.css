@@ -1,0 +1,156 @@
+:root {
+    --bg-dark: #0f172a;
+    --bg-panel: #1e293b;
+    --accent: #38bdf8;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --success: #4ade80;
+    --danger: #f87171;
+    --border: #334155;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+header {
+    height: 60px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+}
+
+.logo h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+nav button.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    overflow: hidden;
+}
+
+.workspace {
+    background: radial-gradient(circle, #1e293b 1px, transparent 1px);
+    background-size: 30px 30px;
+    position: relative;
+    overflow: auto;
+}
+
+.topology-canvas {
+    width: 2000px;
+    height: 1000px;
+    position: relative;
+}
+
+.terminal {
+    background: #000;
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-header {
+    background: #111;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid #333;
+}
+
+.terminal-body {
+    flex: 1;
+    padding: 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    overflow-y: auto;
+}
+
+.line.success { color: var(--success); }
+
+.device {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: grab;
+    z-index: 10;
+    transition: transform 0.2s;
+}
+
+.device:hover {
+    transform: scale(1.05);
+    border-color: var(--accent);
+}
+
+.device .icon { font-size: 2rem; }
+.device .label {
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+    color: var(--text-dim);
+}
+
+footer {
+    height: 30px;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.status-bar {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    display: flex;
+    gap: 2rem;
+}
+
+.online { color: var(--success); font-weight: bold; }

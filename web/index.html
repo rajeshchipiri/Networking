@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Design Simulator | Cisco Packet Tracer Style</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">⚡</span>
+                <h1>NetDesigner <span>Pro</span></h1>
+            </div>
+            <nav>
+                <button class="active">Topology</button>
+                <button>Config</button>
+                <button>Troubleshoot</button>
+            </nav>
+        </header>
+
+        <main>
+            <div class="workspace">
+                <div class="topology-canvas" id="topology">
+                    <!-- Network devices will be rendered here -->
+                    <div class="connection-layer" id="connections"></div>
+                </div>
+            </div>
+
+            <aside class="terminal">
+                <div class="terminal-header">
+                    <span>Console Output</span>
+                </div>
+                <div class="terminal-body" id="console">
+                    <div class="line">Initializing network topology...</div>
+                    <div class="line">Loading Router R1-Core [CONFIGURED]</div>
+                    <div class="line">Loading Router R2-Remote [CONFIGURED]</div>
+                    <div class="line success">Network simulation ready.</div>
+                </div>
+            </aside>
+        </main>
+
+        <footer>
+            <div class="status-bar">
+                <span>Status: <span class="online">ONLINE</span></span>
+                <span>Subnets: 3</span>
+                <span>Devices: 7</span>
+            </div>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
